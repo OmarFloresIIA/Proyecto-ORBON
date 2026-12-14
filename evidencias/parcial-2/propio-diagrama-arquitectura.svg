@@ -1,0 +1,181 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 680" width="1280" height="680" font-family="Inter, Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#111111"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#4A5568"/>
+    </marker>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#000000" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- Fondo general -->
+  <rect width="1280" height="680" fill="#F6F7F9"/>
+
+  <!-- Encabezado ORBON -->
+  <rect x="0" y="0" width="1280" height="86" fill="#111111"/>
+  <rect x="0" y="81" width="1280" height="5" fill="#F0C808"/>
+  <text x="40" y="38" fill="#F0C808" font-size="14" font-weight="800" letter-spacing="1.5">PROYECTO ORBON (ERGON) · IPN — ESCOM · BASES DE DATOS (3BV1)</text>
+  <text x="40" y="66" fill="#FFFFFF" font-size="24" font-weight="800">Diagrama de Arquitectura y Despliegue Real</text>
+  <rect x="1030" y="24" width="210" height="36" rx="18" fill="#222222" stroke="#F0C808" stroke-width="1.5"/>
+  <text x="1135" y="47" fill="#F0C808" font-size="12.5" font-weight="700" text-anchor="middle">Navegador → Web → API → SGBD</text>
+
+  <!-- Zona 1: Internet / Red Pública -->
+  <rect x="28" y="110" width="710" height="405" rx="12" fill="#FFFFFF" stroke="#CBD5E0" stroke-width="1.5" stroke-dasharray="7 5"/>
+  <rect x="46" y="98" width="215" height="24" rx="12" fill="#111111"/>
+  <text x="153.5" y="114" fill="#F0C808" font-size="11.5" font-weight="800" text-anchor="middle" letter-spacing="0.6">INTERNET · RED PÚBLICA (HTTPS)</text>
+
+  <!-- Zona 2: Equipo Anfitrión + Red Privada -->
+  <rect x="762" y="110" width="490" height="405" rx="12" fill="#FFFDF2" stroke="#D4B007" stroke-width="2" stroke-dasharray="7 5"/>
+  <rect x="780" y="98" width="320" height="24" rx="12" fill="#F0C808"/>
+  <text x="940" y="114" fill="#111111" font-size="11.5" font-weight="800" text-anchor="middle" letter-spacing="0.6">EQUIPO ANFITRIÓN (macOS / Windows) · RED PRIVADA</text>
+
+  <!-- NODO 1: Navegador -->
+  <g filter="url(#shadow)">
+    <rect x="48" y="155" width="190" height="330" rx="10" fill="#FFFFFF" stroke="#111111" stroke-width="2"/>
+    <rect x="48" y="155" width="190" height="44" rx="10" fill="#111111"/>
+    <rect x="48" y="185" width="190" height="14" fill="#111111"/>
+    <text x="143" y="182" fill="#FFFFFF" font-size="14" font-weight="800" text-anchor="middle">1. Navegador</text>
+    <text x="143" y="220" fill="#595959" font-size="11.5" font-weight="700" text-anchor="middle">DONDE CORRE</text>
+    <text x="143" y="238" fill="#111111" font-size="12" text-anchor="middle">PC o móvil del usuario</text>
+    <text x="143" y="254" fill="#111111" font-size="12" text-anchor="middle">(fuera de la red local)</text>
+    <line x1="66" y1="272" x2="220" y2="272" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="143" y="293" fill="#595959" font-size="11.5" font-weight="700" text-anchor="middle">FUNCION</text>
+    <text x="143" y="311" fill="#333333" font-size="11.5" text-anchor="middle">• Abre portada y app web</text>
+    <text x="143" y="328" fill="#333333" font-size="11.5" text-anchor="middle">• Consulta pedidos/clientes</text>
+    <text x="143" y="345" fill="#333333" font-size="11.5" text-anchor="middle">• Envía registros (JSON)</text>
+    <line x1="66" y1="366" x2="220" y2="366" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="143" y="387" fill="#595959" font-size="11.5" font-weight="700" text-anchor="middle">PROTOCOLO</text>
+    <rect x="78" y="398" width="130" height="24" rx="5" fill="#EBFBEE" stroke="#146C2E"/>
+    <text x="143" y="414" fill="#146C2E" font-size="11.5" font-weight="700" text-anchor="middle">HTTPS (TLS 1.3)</text>
+    <text x="143" y="454" fill="#595959" font-size="10.5" text-anchor="middle">Sin acceso directo al SGBD</text>
+  </g>
+
+  <!-- NODO 2: Sitio Web (GitHub Pages) -->
+  <g filter="url(#shadow)">
+    <rect x="288" y="155" width="205" height="330" rx="10" fill="#FFFFFF" stroke="#111111" stroke-width="2"/>
+    <rect x="288" y="155" width="205" height="44" rx="10" fill="#111111"/>
+    <rect x="288" y="185" width="205" height="14" fill="#111111"/>
+    <text x="390.5" y="182" fill="#F0C808" font-size="14" font-weight="800" text-anchor="middle">2. Sitio Web Público</text>
+    <text x="390.5" y="220" fill="#595959" font-size="11.5" font-weight="700" text-anchor="middle">ALOJAMIENTO Y DNS</text>
+    <text x="390.5" y="238" fill="#111111" font-size="12" font-weight="700" text-anchor="middle">GitHub Pages (CDN)</text>
+    <text x="390.5" y="255" fill="#0C5460" font-size="10.5" font-weight="700" text-anchor="middle">omarfloresiia.github.io</text>
+    <text x="390.5" y="269" fill="#0C5460" font-size="10.5" font-weight="700" text-anchor="middle">/Proyecto-ORBON/</text>
+    <line x1="306" y1="284" x2="475" y2="284" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="390.5" y="305" fill="#595959" font-size="11.5" font-weight="700" text-anchor="middle">TECNOLOGÍAS</text>
+    <text x="390.5" y="323" fill="#333333" font-size="11.5" text-anchor="middle">• HTML5 + CSS3 + JS ES6</text>
+    <text x="390.5" y="340" fill="#333333" font-size="11.5" text-anchor="middle">• Fetch API (REST/JSON)</text>
+    <text x="390.5" y="357" fill="#333333" font-size="11.5" text-anchor="middle">• index.html + .nojekyll</text>
+    <line x1="306" y1="376" x2="475" y2="376" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="390.5" y="397" fill="#595959" font-size="11.5" font-weight="700" text-anchor="middle">CONTENIDO</text>
+    <text x="390.5" y="415" fill="#333333" font-size="11.5" text-anchor="middle">Portada, diagramas ER/EER,</text>
+    <text x="390.5" y="431" fill="#333333" font-size="11.5" text-anchor="middle">pedidos, clientes y registro</text>
+    <text x="390.5" y="458" fill="#595959" font-size="10.5" text-anchor="middle">Repo: OmarFloresIIA/Proyecto-ORBON</text>
+  </g>
+
+  <!-- NODO 3: Túnel HTTPS (ngrok) -->
+  <g filter="url(#shadow)">
+    <rect x="543" y="155" width="175" height="330" rx="10" fill="#FFFFFF" stroke="#111111" stroke-width="2"/>
+    <rect x="543" y="155" width="175" height="44" rx="10" fill="#F0C808"/>
+    <rect x="543" y="185" width="175" height="14" fill="#F0C808"/>
+    <text x="630.5" y="182" fill="#111111" font-size="14" font-weight="800" text-anchor="middle">3. Túnel ngrok</text>
+    <text x="630.5" y="220" fill="#595959" font-size="11.5" font-weight="700" text-anchor="middle">INGRESO DE INTERNET</text>
+    <text x="630.5" y="238" fill="#111111" font-size="12" font-weight="700" text-anchor="middle">ngrok Edge (HTTPS)</text>
+    <text x="630.5" y="255" fill="#0C5460" font-size="10.5" font-weight="700" text-anchor="middle">*.ngrok-free.dev</text>
+    <line x1="560" y1="274" x2="700" y2="274" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="630.5" y="295" fill="#595959" font-size="11.5" font-weight="700" text-anchor="middle">REENVÍO SEGURO</text>
+    <text x="630.5" y="313" fill="#333333" font-size="11.5" text-anchor="middle">Termina TLS público</text>
+    <text x="630.5" y="330" fill="#333333" font-size="11.5" text-anchor="middle">y reenvía tráfico HTTP</text>
+    <text x="630.5" y="347" fill="#333333" font-size="11.5" text-anchor="middle">al puerto local 5001</text>
+    <line x1="560" y1="368" x2="700" y2="368" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="630.5" y="389" fill="#595959" font-size="11.5" font-weight="700" text-anchor="middle">COMANDO</text>
+    <rect x="556" y="400" width="149" height="40" rx="5" fill="#1A202C"/>
+    <text x="630.5" y="417" fill="#F0C808" font-size="10.2" font-family="Consolas, monospace" text-anchor="middle">ngrok http</text>
+    <text x="630.5" y="432" fill="#E2E8F0" font-size="10.2" font-family="Consolas, monospace" text-anchor="middle">127.0.0.1:5001</text>
+  </g>
+
+  <!-- NODO 4: Backend / API REST -->
+  <g filter="url(#shadow)">
+    <rect x="784" y="155" width="205" height="330" rx="10" fill="#FFFFFF" stroke="#111111" stroke-width="2"/>
+    <rect x="784" y="155" width="205" height="44" rx="10" fill="#111111"/>
+    <rect x="784" y="185" width="205" height="14" fill="#111111"/>
+    <text x="886.5" y="182" fill="#FFFFFF" font-size="14" font-weight="800" text-anchor="middle">4. Backend / API REST</text>
+    <text x="886.5" y="220" fill="#595959" font-size="11.5" font-weight="700" text-anchor="middle">DONDE CORRE</text>
+    <text x="886.5" y="238" fill="#111111" font-size="12" font-weight="700" text-anchor="middle">Host local (.venv)</text>
+    <text x="886.5" y="255" fill="#0C5460" font-size="11" font-family="Consolas, monospace" text-anchor="middle">127.0.0.1:5001</text>
+    <line x1="802" y1="272" x2="972" y2="272" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="886.5" y="293" fill="#595959" font-size="11.5" font-weight="700" text-anchor="middle">TECNOLOGÍAS Y VERSIONES</text>
+    <text x="886.5" y="311" fill="#333333" font-size="11.5" text-anchor="middle">• Python 3 + Flask 3.1.0</text>
+    <text x="886.5" y="328" fill="#333333" font-size="11.5" text-anchor="middle">• Flask-CORS 5.0.1</text>
+    <text x="886.5" y="345" fill="#333333" font-size="11.5" text-anchor="middle">• psycopg2-binary ≥ 2.9.10</text>
+    <text x="886.5" y="362" fill="#333333" font-size="11.5" text-anchor="middle">• python-dotenv 1.0.1</text>
+    <line x1="802" y1="378" x2="972" y2="378" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="886.5" y="399" fill="#595959" font-size="11.5" font-weight="700" text-anchor="middle">ENDPOINTS</text>
+    <text x="886.5" y="416" fill="#333333" font-size="10.8" font-family="Consolas, monospace" text-anchor="middle">GET /estado · /pedidos</text>
+    <text x="886.5" y="432" fill="#333333" font-size="10.8" font-family="Consolas, monospace" text-anchor="middle">GET/POST /clientes</text>
+    <text x="886.5" y="448" fill="#333333" font-size="10.8" font-family="Consolas, monospace" text-anchor="middle">PATCH /pedidos/:id/estatus</text>
+    <text x="886.5" y="472" fill="#146C2E" font-size="10.5" font-weight="700" text-anchor="middle">Consultas parametrizadas (%s)</text>
+  </g>
+
+  <!-- NODO 5: SGBD PostgreSQL 17 en Docker -->
+  <g filter="url(#shadow)">
+    <rect x="1032" y="155" width="202" height="330" rx="10" fill="#FFFFFF" stroke="#146C2E" stroke-width="2.2"/>
+    <rect x="1032" y="155" width="202" height="44" rx="10" fill="#146C2E"/>
+    <rect x="1032" y="185" width="202" height="14" fill="#146C2E"/>
+    <text x="1133" y="182" fill="#FFFFFF" font-size="14" font-weight="800" text-anchor="middle">5. SGBD (Docker)</text>
+    <text x="1133" y="220" fill="#595959" font-size="11.5" font-weight="700" text-anchor="middle">CONTENEDOR DOCKER</text>
+    <text x="1133" y="238" fill="#111111" font-size="12" font-weight="700" text-anchor="middle">PostgreSQL 17</text>
+    <text x="1133" y="254" fill="#333333" font-size="11" font-family="Consolas, monospace" text-anchor="middle">image: postgres:17</text>
+    <text x="1133" y="270" fill="#333333" font-size="11" font-family="Consolas, monospace" text-anchor="middle">pg-ventas-expo</text>
+    <line x1="1048" y1="286" x2="1218" y2="286" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="1133" y="307" fill="#595959" font-size="11.5" font-weight="700" text-anchor="middle">RED PRIVADA (SOLO LOCAL)</text>
+    <text x="1133" y="325" fill="#0C5460" font-size="11" font-family="Consolas, monospace" text-anchor="middle">127.0.0.1:5434 → 5432</text>
+    <text x="1133" y="343" fill="#333333" font-size="11.5" text-anchor="middle">Sin exposición a Internet</text>
+    <line x1="1048" y1="360" x2="1218" y2="360" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="1133" y="381" fill="#595959" font-size="11.5" font-weight="700" text-anchor="middle">BASE DE DATOS</text>
+    <text x="1133" y="399" fill="#111111" font-size="11.5" font-weight="700" text-anchor="middle">ventas_industriales</text>
+    <text x="1133" y="416" fill="#333333" font-size="11" text-anchor="middle">10 tablas en 3FN / BCNF</text>
+    <text x="1133" y="433" fill="#333333" font-size="11" text-anchor="middle">Volumen: pgdata_expo</text>
+    <rect x="1056" y="446" width="154" height="24" rx="5" fill="#EBFBEE" stroke="#146C2E"/>
+    <text x="1133" y="462" fill="#146C2E" font-size="10.8" font-weight="700" text-anchor="middle">Rol: usuario_app</text>
+  </g>
+
+  <!-- FLECHAS DEL RECORRIDO -->
+  <!-- 1 -> 2 -->
+  <line x1="238" y1="305" x2="284" y2="305" stroke="#111111" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="261" y="295" fill="#111111" font-size="10.5" font-weight="800" text-anchor="middle">GET</text>
+  <text x="261" y="324" fill="#595959" font-size="9.5" text-anchor="middle">HTML/JS</text>
+
+  <!-- 2 -> 3 -->
+  <line x1="493" y1="305" x2="539" y2="305" stroke="#111111" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="516" y="286" fill="#111111" font-size="10" font-weight="800" text-anchor="middle">GET/POST</text>
+  <text x="516" y="298" fill="#111111" font-size="10" font-weight="800" text-anchor="middle">PATCH</text>
+  <text x="516" y="324" fill="#595959" font-size="9.5" text-anchor="middle">JSON</text>
+
+  <!-- 3 -> 4 -->
+  <line x1="718" y1="305" x2="780" y2="305" stroke="#111111" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="749" y="294" fill="#111111" font-size="10" font-weight="800" text-anchor="middle">Túnel</text>
+  <text x="749" y="324" fill="#595959" font-size="9.5" text-anchor="middle">:5001</text>
+
+  <!-- 4 -> 5 -->
+  <line x1="989" y1="305" x2="1028" y2="305" stroke="#146C2E" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="1008.5" y="286" fill="#146C2E" font-size="9.8" font-weight="800" text-anchor="middle">SQL</text>
+  <text x="1008.5" y="298" fill="#146C2E" font-size="9.5" font-weight="700" text-anchor="middle">TCP</text>
+  <text x="1008.5" y="324" fill="#595959" font-size="9.5" text-anchor="middle">:5434</text>
+
+  <!-- Flecha de retorno (respuesta) -->
+  <path d="M 1032 355 L 993 355" stroke="#4A5568" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow-muted)"/>
+  <path d="M 784 355 L 722 355" stroke="#4A5568" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow-muted)"/>
+  <path d="M 543 355 L 497 355" stroke="#4A5568" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow-muted)"/>
+  <path d="M 288 355 L 242 355" stroke="#4A5568" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow-muted)"/>
+
+  <!-- Barra inferior de seguridad y trazabilidad -->
+  <rect x="28" y="538" width="1224" height="114" rx="10" fill="#111111"/>
+  <rect x="28" y="538" width="8" height="114" rx="4" fill="#F0C808"/>
+  <text x="54" y="566" fill="#F0C808" font-size="14" font-weight="800">SEGURIDAD DEL DESPLIEGUE Y PROTECCIÓN DE CREDENCIALES</text>
+  <text x="54" y="592" fill="#FFFFFF" font-size="12.5">• El navegador y GitHub Pages nunca conocen contraseñas, cadenas de conexión ni puertos internos de PostgreSQL.</text>
+  <text x="54" y="614" fill="#FFFFFF" font-size="12.5">• El SGBD (pg-ventas-expo) permanece aislado en 127.0.0.1:5434; únicamente la API Flask local accede a él con el rol de mínimo privilegio usuario_app (sin DROP/ALTER).</text>
+  <text x="54" y="636" fill="#FFFFFF" font-size="12.5">• Todas las consultas en app.py usan parámetros (%s) de psycopg2 y listas blancas; las contraseñas viven únicamente en el archivo .env local (excluido de Git).</text>
+</svg>
