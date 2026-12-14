@@ -1,0 +1,530 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+
+% Idioma y codificación
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric, fit}
+
+% Símbolo de reunión externa izquierda (⟕) compatible con pdflatex
+\newcommand{\loj}{\mathbin{\rule[0.05ex]{0.55pt}{1.2ex}\mkern-2.2mu\bowtie}}
+
+% --- Paleta de colores: verdes y azules claros (estilo PowerPoint limpio) ---
+\definecolor{AzulClaro}{HTML}{2B8CBE}
+\definecolor{AzulSuave}{HTML}{E6F4FA}
+\definecolor{VerdeClaro}{HTML}{2E9E76}
+\definecolor{VerdeSuave}{HTML}{E6F7F0}
+\definecolor{VerdeMenta}{HTML}{52B788}
+\definecolor{TextoOscuro}{HTML}{1E293B}
+\definecolor{GrisSuave}{HTML}{64748B}
+\definecolor{FondoBlanco}{HTML}{FAFDFF}
+
+% --- Configuración general de Beamer ---
+\usetheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{background canvas}{bg=FondoBlanco}
+\setbeamercolor{normal text}{fg=TextoOscuro}
+\setbeamercolor{structure}{fg=AzulClaro}
+\setbeamercolor{frametitle}{fg=white, bg=AzulClaro}
+\setbeamercolor{title}{fg=TextoOscuro}
+\setbeamercolor{subtitle}{fg=VerdeClaro}
+\setbeamercolor{itemize item}{fg=VerdeClaro}
+\setbeamercolor{itemize subitem}{fg=AzulClaro}
+
+\setbeamercolor{block title}{bg=AzulClaro, fg=white}
+\setbeamercolor{block body}{bg=AzulSuave, fg=TextoOscuro}
+\setbeamercolor{block title example}{bg=VerdeClaro, fg=white}
+\setbeamercolor{block body example}{bg=VerdeSuave, fg=TextoOscuro}
+\setbeamercolor{barraverde}{bg=VerdeMenta, fg=VerdeMenta}
+
+\setbeamertemplate{blocks}[rounded][shadow=false]
+\setbeamertemplate{itemize items}[circle]
+
+% Encabezado de cada diapositiva
+\setbeamertemplate{frametitle}{
+  \nointerlineskip
+  \begin{beamercolorbox}[wd=\paperwidth,ht=1.0cm,dp=0.3cm,leftskip=0.5cm,rightskip=0.5cm]{frametitle}
+    \usebeamerfont{frametitle}\insertframetitle
+  \end{beamercolorbox}
+  \nointerlineskip
+  \begin{beamercolorbox}[wd=\paperwidth,ht=2.5pt,dp=0pt]{barraverde}
+  \end{beamercolorbox}
+}
+
+% Pie de página discreto
+\setbeamertemplate{footline}{
+  \leavevmode%
+  \hbox{%
+    \begin{beamercolorbox}[wd=.75\paperwidth,ht=0.45cm,dp=0.2cm]{normal text}
+      \hspace{0.5cm}\tiny\color{GrisSuave} ESCOM -- IPN \quad|\quad Bases de Datos (3BV1) \quad|\quad Proyecto Segundo Parcial
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.25\paperwidth,ht=0.45cm,dp=0.2cm]{normal text}
+      \hfill\tiny\color{AzulClaro}\textbf{\insertframenumber{} / \inserttotalframenumber}\hspace{0.5cm}
+    \end{beamercolorbox}%
+  }
+}
+
+% Estilos TikZ globales
+\tikzset{
+  cajaAgenda/.style={rectangle, rounded corners=8pt, minimum width=4.0cm, minimum height=3.8cm, align=center, text width=3.6cm, draw=#1, line width=1.2pt, fill=#1!10},
+  boxArq/.style={rectangle, rounded corners=7pt, draw=#1, line width=1.2pt, fill=#1!12, minimum width=2.45cm, minimum height=1.65cm, align=center, font=\footnotesize},
+  flechaArq/.style={-{Stealth[length=2.4mm]}, very thick, color=TextoOscuro},
+  tblRel/.style={rectangle, rounded corners=4pt, draw=VerdeClaro, fill=white, font=\scriptsize\bfseries, minimum width=1.85cm, minimum height=0.46cm},
+  tblNew/.style={rectangle, rounded corners=4pt, draw=AzulClaro, fill=AzulSuave, font=\scriptsize\bfseries, minimum width=1.85cm, minimum height=0.46cm},
+  arrRel/.style={-{Stealth[length=1.8mm]}, thick, color=AzulClaro}
+}
+
+\title{\textbf{Proyecto del Segundo Parcial}}
+\subtitle{Bases de Datos -- Ingeniería en Sistemas Computacionales / IIA}
+\author{Brenda Roa Venegas \and Omar Flores Olivares}
+\institute{Instituto Politécnico Nacional -- ESCOM \\ Grupo: 3BV1}
+\date{Noviembre 2026}
+
+\begin{document}
+
+% ============================================================
+% DIAPOSITIVA 1: PORTADA
+% ============================================================
+\begin{frame}[plain]
+  \begin{tikzpicture}[remember picture, overlay]
+    \fill[AzulClaro] (current page.north west) rectangle ([xshift=0.55cm]current page.south west);
+    \fill[VerdeMenta] ([xshift=0.55cm]current page.north west) rectangle ([xshift=0.75cm]current page.south west);
+    \fill[AzulSuave] ([xshift=-4.5cm,yshift=1.8cm]current page.south east) rectangle (current page.south east);
+    \fill[VerdeSuave] ([xshift=-2.8cm,yshift=0.9cm]current page.south east) rectangle (current page.south east);
+  \end{tikzpicture}
+
+  \vspace{1.2cm}
+  \hspace{0.8cm}
+  \begin{minipage}{0.88\textwidth}
+    {\small\color{VerdeClaro}\textbf{INSTITUTO POLITÉCNICO NACIONAL -- ESCOM}}\\[0.3cm]
+    {\Huge\color{AzulClaro}\textbf{Proyecto del Segundo Parcial}}\\[0.25cm]
+    {\Large\color{TextoOscuro} Unidad de Aprendizaje: Bases de Datos}\\[0.8cm]
+    {\color{VerdeMenta}\rule{6cm}{2pt}}\\[0.6cm]
+    \textbf{Integrantes:} Brenda Roa Venegas y Omar Flores Olivares\\[0.2cm]
+    \textbf{Grupo:} 3BV1 \qquad \textbf{Gestor:} PostgreSQL 17 (Docker)\\[0.2cm]
+    \textbf{Proyecto propio:} ERGON / ORBON (Ventas Industriales)\\[0.15cm]
+    \textbf{Proyecto asignado:} Obras Públicas Municipales (IJCOPI)
+  \end{minipage}
+\end{frame}
+
+% ============================================================
+% DIAPOSITIVA 2: AGENDA Y TIEMPOS (13 MIN)
+% ============================================================
+\begin{frame}{Estructura de la exposición (13 minutos)}
+  \vspace{0.3cm}
+  \begin{center}
+    \begin{tikzpicture}
+      \node[cajaAgenda=AzulClaro] (p1) at (0,0) {
+        {\large\color{AzulClaro}\textbf{1. Proyecto\\propio}}\\[0.2cm]
+        {\Large\textbf{6 min}}\\[0.25cm]
+        \small Conexión Web--BD,\\
+        registro en vivo,\\
+        esquema y práctica 6--8
+      };
+
+      \node[cajaAgenda=VerdeClaro] (p2) at (4.5,0) {
+        {\large\color{VerdeClaro}\textbf{2. Proyecto\\asignado}}\\[0.2cm]
+        {\Large\textbf{5 min}}\\[0.25cm]
+        \small Sistema montado,\\
+        incidencia resuelta,\\
+        3 consultas (AR y SQL)
+      };
+
+      \node[cajaAgenda=AzulClaro] (p3) at (9.0,0) {
+        {\large\color{AzulClaro}\textbf{3. Artículo\\y mejoras}}\\[0.2cm]
+        {\Large\textbf{2 min}}\\[0.25cm]
+        \small Resumen del manuscrito\\
+        y 2 propuestas\\
+        de mejora
+      };
+    \end{tikzpicture}
+  \end{center}
+  \vspace{0.3cm}
+  \centering\small\color{GrisSuave}
+  Todo el material y los enlaces están visibles al inicio del \texttt{README.md} del repositorio.
+\end{frame}
+
+% ============================================================
+% DIAPOSITIVA 3: PROYECTO PROPIO - CONTEXTO Y ESQUEMA 3FN/BCNF
+% ============================================================
+\begin{frame}{1. Proyecto propio: Ventas Industriales (ERGON / ORBON)}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.44\textwidth}
+      \begin{block}{Resumen del sistema}
+        \footnotesize
+        \begin{itemize}
+          \item Ventas y envíos de 3 líneas de aceites industriales: \textbf{OMNIGOLD}, \textbf{HYVOLT} y \textbf{HYPRENE}.
+          \item \textbf{PostgreSQL 17} en Docker (\texttt{ventas\_industriales}, puerto \texttt{5434}).
+          \item \textbf{2,702 registros} sintéticos cargados con \texttt{COPY} en una sola transacción.
+          \item Evolución de \textbf{7 tablas iniciales a 10 tablas normalizadas en 3FN / BCNF}.
+        \end{itemize}
+      \end{block}
+    \end{column}
+
+    \begin{column}{0.53\textwidth}
+      \begin{exampleblock}{Esquema Relacional Actualizado (10 tablas BCNF)}
+        \centering
+        \vspace{0.1cm}
+        \begin{tikzpicture}[scale=0.88, transform shape]
+          \node[tblRel] (cli) at (0,1.8) {cliente (80)};
+          \node[tblRel] (suc) at (2.5,1.8) {sucursal (100)};
+          \node[tblNew] (ciu) at (5.0,1.8) {ciudad\_ubic (51)};
+          \node[tblNew] (est) at (5.0,0.7) {estado\_ubic (31)};
+
+          \node[tblRel] (ped) at (0,0.7) {pedido (500)};
+          \node[tblRel] (env) at (2.5,0.7) {envio (452)};
+          \node[tblRel] (tra) at (2.5,-0.4) {transportista (30)};
+
+          \node[tblRel] (det) at (0,-0.4) {detalle (1500)};
+          \node[tblRel] (pro) at (2.5,-1.4) {producto (40)};
+          \node[tblNew] (mod) at (5.0,-1.4) {modelo\_prod (10)};
+
+          \draw[arrRel] (suc) -- (cli);
+          \draw[arrRel] (suc) -- (ciu);
+          \draw[arrRel] (ciu) -- (est);
+          \draw[arrRel] (ped) -- (cli);
+          \draw[arrRel] (det) -- (ped);
+          \draw[arrRel] (det) |- (pro);
+          \draw[arrRel] (pro) -- (mod);
+          \draw[arrRel] (env) -- (ped);
+          \draw[arrRel] (env) -- (suc);
+          \draw[arrRel] (env) -- (tra);
+        \end{tikzpicture}
+        \vspace{0.05cm}
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ============================================================
+% DIAPOSITIVA 4: CONEXIÓN WEB -> NGROK -> API -> BD LOCAL (FOCO)
+% ============================================================
+\begin{frame}{Conexión entre la página web y la BD local}
+  \vspace{0.1cm}
+  \begin{center}
+    \begin{tikzpicture}
+      \node[boxArq=AzulClaro] (web) at (0,0) {\textbf{Página Web}\\(GitHub Pages)\\\tiny Formulario HTML/JS};
+      \node[boxArq=VerdeMenta] (ng) at (3.75,0) {\textbf{Túnel ngrok}\\(HTTPS público)\\\tiny Puente a la laptop};
+      \node[boxArq=AzulClaro] (api) at (7.5,0) {\textbf{API Local}\\(Python / Flask)\\\tiny Lee \texttt{.env} y valida};
+      \node[boxArq=VerdeClaro] (db) at (11.25,0) {\textbf{PostgreSQL 17}\\(Docker local)\\\tiny \texttt{localhost:5434}};
+
+      \draw[flechaArq] (web) -- node[above, font=\tiny]{\texttt{POST}} (ng);
+      \draw[flechaArq] (ng) -- node[above, font=\tiny]{Redirige} (api);
+      \draw[flechaArq] (api) -- node[above, font=\tiny]{\texttt{INSERT}} (db);
+    \end{tikzpicture}
+  \end{center}
+
+  \vspace{0.35cm}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{¿Cómo viajan los datos?}
+        \footnotesize
+        \begin{itemize}
+          \item El formulario en GitHub Pages envía un JSON con \texttt{fetch()} a la URL HTTPS de \textbf{ngrok}.
+          \item \textbf{ngrok} redirige la petición a nuestra API Flask en \texttt{127.0.0.1:5000}.
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{exampleblock}{Seguridad de credenciales}
+        \footnotesize
+        \begin{itemize}
+          \item El navegador \textbf{nunca} ve usuarios ni contraseñas de la base de datos.
+          \item La API se conecta con \texttt{usuario\_app} leyendo la clave desde el archivo \texttt{.env} local.
+        \end{itemize}
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ============================================================
+% DIAPOSITIVA 5: PRUEBA DE REGISTRO EN VIVO
+% ============================================================
+\begin{frame}{Prueba de registro en vivo y verificación en pgAdmin / \texttt{psql}}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.52\textwidth}
+      \textbf{\color{AzulClaro} Pasos de la prueba en vivo:}
+      \vspace{0.15cm}
+      \footnotesize
+      \begin{enumerate}
+        \item \textbf{Capturar:} Llenamos el formulario de Nuevo Cliente o Nuevo Pedido en la página web.
+        \item \textbf{Enviar:} La web manda el \texttt{POST /clientes} a la API local vía \texttt{ngrok}.
+        \item \textbf{Insertar:} La API valida dominios y ejecuta el \texttt{INSERT ... RETURNING} en PostgreSQL.
+        \item \textbf{Verificar:} En \textbf{pgAdmin} (o \texttt{psql}) ejecutamos el \texttt{SELECT} por su clave primaria.
+      \end{enumerate}
+
+      \vspace{0.15cm}
+      \begin{exampleblock}{Consulta de verificación en pgAdmin}
+        \scriptsize\texttt{SELECT * FROM cliente WHERE numerocliente = 901;}
+      \end{exampleblock}
+    \end{column}
+
+    \begin{column}{0.44\textwidth}
+      \begin{tikzpicture}
+        \node[rectangle, rounded corners=8pt, draw=AzulClaro, dashed, line width=1pt, fill=AzulSuave, minimum width=5.4cm, minimum height=3.8cm, align=center] {
+          \color{AzulClaro}\textbf{Verificación en vivo}\\[0.2cm]
+          \footnotesize\color{TextoOscuro}
+          1. Formulario web ORBON\\
+          (\texttt{POST /clientes})\\[0.15cm]
+          2. Tabla en \textbf{pgAdmin}\\
+          (\texttt{127.0.0.1:5434})\\[0.2cm]
+          \tiny\color{GrisSuave} Respaldo en video/captura listo
+        };
+      \end{tikzpicture}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ============================================================
+% DIAPOSITIVA 6: INTEGRIDAD, PERMISOS Y SCRIPTS
+% ============================================================
+\begin{frame}{Reglas de integridad, permisos y scripts}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Dominios e Integridad Referencial}
+        \footnotesize
+        \begin{itemize}
+          \item \textbf{Dominios (\texttt{001}):} \texttt{correo\_electronico} y \texttt{telefono\_contacto} con expresiones regulares.
+          \item \textbf{Reglas \texttt{CHECK}:} RFC, CP, fechas válidas con \texttt{make\_date}, subtipos de cliente y \texttt{precio >= costo}.
+          \item \textbf{FK compuesta (\texttt{002}):} \texttt{envio(folio, numerocliente) -> pedido} impide asignar el envío a otro cliente (\texttt{ON DELETE RESTRICT}, \texttt{ON UPDATE CASCADE}).
+        \end{itemize}
+      \end{block}
+    \end{column}
+
+    \begin{column}{0.48\textwidth}
+      \begin{exampleblock}{Permisos y ubicación de scripts}
+        \footnotesize
+        \begin{itemize}
+          \item \textbf{Roles (\texttt{permisos.sql}):}
+            \begin{itemize}
+              \scriptsize
+              \item \texttt{usuario\_app}: \texttt{SELECT, INSERT, UPDATE, DELETE}
+              \item \texttt{usuario\_consulta}: solo \texttt{SELECT}
+              \item \texttt{usuario\_admin}: propietario de tablas (sin superusuario)
+            \end{itemize}
+          \item \textbf{Scripts:} \texttt{01-esquema.sql}, \texttt{02-dominios.sql}, \texttt{03-referencias.sql} y \texttt{003-normalizacion.sql}.
+          \item \textbf{Carga transaccional:} \texttt{poblar.py} usa \texttt{COPY} y hace \texttt{ROLLBACK} si falla alguna regla.
+        \end{itemize}
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ============================================================
+% DIAPOSITIVA 7: PRÁCTICA 6, 7 Y 8 - NORMALIZACIÓN (COMPLETA)
+% ============================================================
+\begin{frame}{Práctica integrada 6, 7 y 8: Normalización a 3FN y BCNF}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{1. Tabla \texttt{producto} (de 2FN a 3FN / BCNF)}
+        \scriptsize
+        \begin{itemize}
+          \item \textbf{Clave candidata:} \texttt{\{claveProducto\}}.
+          \item \textbf{Problema (falla 3FN):} Dependencia transitiva \texttt{claveProducto -> modeloProducto -> tipoProducto}.
+          \item \textbf{Descomposición (\texttt{003-normalizacion.sql}):}
+            \begin{itemize}
+              \scriptsize
+              \item \texttt{modelo\_producto(\underline{modeloProducto}, tipoProducto)} (10 filas).
+              \item \texttt{producto(\underline{claveProducto}, modeloProducto [FK], ...)} (40 filas).
+            \end{itemize}
+          \item \textbf{BCNF:} En ambas tablas el único determinante es su PK.
+        \end{itemize}
+      \end{block}
+    \end{column}
+
+    \begin{column}{0.48\textwidth}
+      \begin{exampleblock}{2. Tabla \texttt{sucursal} (de 1FN a 3FN / BCNF)}
+        \scriptsize
+        \begin{itemize}
+          \item \textbf{Clave candidata:} \texttt{\{numeroCliente, claveSucursal\}}.
+          \item \textbf{Problemas:} Parcial \texttt{numeroCliente -> pais} (falla 2FN) y transitivas \texttt{ciudad -> estado -> pais} (falla 3FN).
+          \item \textbf{Descomposición en 2 pasos:}
+            \begin{itemize}
+              \scriptsize
+              \item \texttt{estado\_ubicacion(\underline{estado}, pais)} (31 filas).
+              \item \texttt{ciudad\_ubicacion(\underline{ciudad}, estado [FK])} (51 filas).
+              \item \texttt{sucursal(\underline{numCli, cveSuc}, ciudad [FK], ...)}.
+            \end{itemize}
+          \item \textbf{BCNF:} Reunión sin pérdida y preserva DF.
+        \end{itemize}
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ============================================================
+% DIAPOSITIVA 8: PRÁCTICA 6, 7 Y 8 - RELAX VS SQL (COMPLETA)
+% ============================================================
+\begin{frame}{Práctica integrada 6, 7 y 8: Consulta en RelaX vs. SQL}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Reunión natural ($\bowtie$) -- \texttt{08-reunion-natural.sql}}
+        \scriptsize
+        \textbf{Pregunta:} ¿A qué línea (\texttt{tipoproducto}) pertenece cada presentación con costo unitario $> 2,000$ USD?\\[0.12cm]
+        \textbf{Álgebra en RelaX:}
+        \texttt{pi claveproducto, modeloproducto, tipoproducto, costounitariousd (sigma costounitariousd > 2000 (producto) natural join modelo\_producto)}\\[0.12cm]
+        \textbf{SQL equivalente:}
+        \texttt{SELECT DISTINCT claveproducto, modeloproducto, tipoproducto, costounitariousd FROM producto NATURAL JOIN modelo\_producto WHERE costounitariousd > 2000;}\\[0.12cm]
+        \textbf{Comparación:} Mismas \textbf{4 filas} en RelaX y PostgreSQL (\texttt{HG5-04}, \texttt{HV2-02}, \texttt{HV2-03}, \texttt{HV2-04}).
+      \end{block}
+    \end{column}
+
+    \begin{column}{0.48\textwidth}
+      \begin{exampleblock}{División ($\div$) -- \texttt{13-division.sql}}
+        \scriptsize
+        \textbf{Pregunta:} ¿Qué pedidos (\texttt{folio}) incluyen \textbf{todos} los productos del proveedor \texttt{'Tráileres Monterrey'} (\texttt{HPB-02} y \texttt{HPL-01})?\\[0.12cm]
+        \textbf{Álgebra en RelaX:}
+        \texttt{pi folio, claveproducto (detalle) / pi claveproducto (sigma provtransporte = 'Tráileres Monterrey' (producto))}\\[0.12cm]
+        \textbf{SQL equivalente:}
+        \texttt{SELECT folio FROM detalle WHERE claveproducto IN (...) GROUP BY folio HAVING COUNT(DISTINCT claveproducto) = (SELECT COUNT(*) ...);}\\[0.12cm]
+        \textbf{Comparación:} Mismos \textbf{2 folios} (\texttt{100023} y \texttt{100031}). En el repo quedan los 13 ejercicios ($\sigma, \pi, \cup, \cap, -, \times, \bowtie, \loj, \gamma, \div$).
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ============================================================
+% DIAPOSITIVA 9: PROYECTO ASIGNADO - MONTAJE Y FORMAS NORMALES
+% ============================================================
+\begin{frame}{2. Proyecto asignado: Obras Públicas (\texttt{PublicMunicipalWorks})}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.50\textwidth}
+      \begin{block}{Sistema montado y formas normales}
+        \footnotesize
+        \begin{itemize}
+          \item \textbf{Base en PostgreSQL (\texttt{obras\_publicas}):} Esquema estrella con 2 tablas de hechos y \textbf{10 dimensiones} (5 de ellas \textbf{SCD Tipo 2}); carga 1,247 obras, 14,885 informes y 55,740 eventos.
+          \item \textbf{Capa Lakehouse:} 9 fuentes oficiales (SHCP, INEGI, CONEVAL) en Bronce (SeaweedFS), Plata (Iceberg) y Oro (Parquet/DuckDB).
+          \item \textbf{Análisis de FN:} Las 10 dimensiones están en \textbf{2FN} a propósito (desnormalizadas) para ahorrar \texttt{JOIN}s en consultas OLAP.
+        \end{itemize}
+      \end{block}
+    \end{column}
+
+    \begin{column}{0.46\textwidth}
+      \begin{exampleblock}{Incidencias del montaje y solución}
+        \footnotesize
+        \begin{itemize}
+          \item \textbf{1. Puertos en Docker:} Separamos el puerto \texttt{5434} para nuestro proyecto propio y el contenedor \texttt{obras-publicas-db-1} para el asignado.
+          \item \textbf{2. Rutas en Windows al usar \texttt{docker cp}:} Git Bash convertía \texttt{/consultas} en ruta de Windows; lo resolvimos ejecutando desde \textbf{PowerShell} (o con \texttt{MSYS\_NO\_PATHCONV=1}).
+          \item \textbf{3. Orden del seed:} Usamos \texttt{--profile tools run --rm seed} para cargar DDL, triggers y datos en orden.
+        \end{itemize}
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ============================================================
+% DIAPOSITIVA 10: PROYECTO ASIGNADO - 3 CONSULTAS (COMPLETA)
+% ============================================================
+\begin{frame}{Las 3 Consultas del Proyecto Asignado (Álgebra Relacional y SQL)}
+  \scriptsize
+  \begin{tabular}{p{2.2cm} p{2.9cm} p{4.5cm} p{2.3cm}}
+    \toprule
+    \textbf{\color{AzulClaro}Origen} & \textbf{\color{AzulClaro}Pregunta} & \textbf{\color{AzulClaro}Expresión en Álgebra Relacional} & \textbf{\color{AzulClaro}Operador principal} \\
+    \midrule
+    \textbf{1. Informes}\newline\texttt{public.py} (l. 75) &
+    ¿Cuántos informes mensuales tiene cada obra? &
+    $\gamma_{\text{id\_obra};\; \text{count}(\text{id\_informe}) \to \text{total}}(\text{informes})$ &
+    \textbf{Agrupación ($\gamma$)} sobre \texttt{informes} \\[0.2cm]
+
+    \textbf{2. Participación}\newline\texttt{v\_participacion} &
+    ¿Cuántas propuestas y votos hay por región y año (incluyendo 0 votos)? &
+    $V \leftarrow \text{fact\_eventos} \bowtie \pi(\sigma_{\text{'VOTO'}}(\text{dim\_tipo}))$\newline
+    $\gamma_{\text{region, anio};\; \text{count}(\dots)}(\text{dim\_prop} \loj V)$ &
+    \textbf{Reunión ($\loj, \bowtie$)} + \textbf{Agrupación ($\gamma$)} + $\sigma, \pi$ \\[0.2cm]
+
+    \textbf{3. Alertas}\newline\texttt{v\_alertas} &
+    ¿Qué eventos requieren atención o tienen importancia $\ge 8$? &
+    $J \leftarrow \text{fact\_ev} \bowtie \text{dim\_tiempo} \bowtie \text{dim\_tipo} \bowtie \text{dim\_obra}$\newline
+    $\pi_{\text{evento, fecha, cod, obra}}(\sigma_{\text{atencion} \lor \text{imp} \ge 8}(J))$ &
+    \textbf{Reuniones ($\bowtie$)} + \textbf{Selección ($\sigma$)} + \textbf{Proyección ($\pi$)} \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{0.15cm}
+  \begin{exampleblock}{Demostración en vivo (\texttt{CONSULTAS\_ASIGNADO.md})}
+    \scriptsize Ejecutamos el SQL equivalente en PostgreSQL (\texttt{obras\_publicas}), mostramos los árboles de operadores y su ejecución en \textbf{RelaX}.
+  \end{exampleblock}
+\end{frame}
+
+% ============================================================
+% DIAPOSITIVA 11: ARTÍCULO - RESUMEN
+% ============================================================
+\begin{frame}{3. Artículo del proyecto asignado}
+  \textbf{\color{AzulClaro}\scriptsize From Synthetic Seeds to Federal Records: An Extended Dimensional Data Warehouse for Municipal Public Works with a Measured Lakehouse Layer}
+  \vspace{0.1cm}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Problema, datos y método}
+        \scriptsize
+        \begin{itemize}
+          \item \textbf{Problema:} Registros municipales dispersos en hojas de cálculo sin historial auditable.
+          \item \textbf{Datos:} 9 archivos oficiales (SHCP 2020--2025, INEGI Censo 2020 y CNGMD 2023, CONEVAL 2020) fijados con \texttt{SHA-256}.
+          \item \textbf{Método:} Data Warehouse (SCD Tipo 2) + Lakehouse (SeaweedFS + Iceberg + DuckDB) y criterios \textbf{C1--C4}.
+        \end{itemize}
+      \end{block}
+    \end{column}
+
+    \begin{column}{0.48\textwidth}
+      \begin{exampleblock}{Resultado y avance vs. Parcial 1}
+        \scriptsize
+        \begin{itemize}
+          \item \textbf{Parcial 1:} Solo datos \textbf{sintéticos} de Temascaltepec (1,247 obras) y C1 global.
+          \item \textbf{Avance actual:} \textbf{1,537,019 registros proyecto-año} oficiales y mapa nacional con \textbf{253,346 obras de 2024} y satélite Esri.
+          \item \textbf{Regla R2 (C1 por tipo + C4):} Sube precisión de \textbf{0.46 a 0.51} y recall de \textbf{0.35 a 0.41}.
+          \item \textbf{7 consultas pares:} Lago más rápido en sumas nacionales (\texttt{21 ms} vs \texttt{552 ms}) y PostgreSQL por municipio (\texttt{2.4 ms} vs \texttt{33 ms}).
+        \end{itemize}
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ============================================================
+% DIAPOSITIVA 12: DOS PROPUESTAS DE MEJORA
+% ============================================================
+\begin{frame}{Dos propuestas de mejora a partir del artículo}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Mejora 1: Polígonos municipales reales}
+        \footnotesize
+        \begin{itemize}
+          \item \textbf{Limitación observada:} El lago no guarda polígonos municipales y aproxima por la cabecera más cercana; en el Estado de México (2024) eso omite \textbf{783 obras} de las 21,335 (Sección 9.4, Fig. 5).
+          \item \textbf{Qué cambiaríamos:} Integrar los polígonos municipales oficiales del Marco Geoestadístico del INEGI en la capa Plata.
+          \item \textbf{Cómo comprobarlo:} Volver a filtrar el Estado de México 2024 y verificar que aparezcan las 21,335 obras sin omisiones en fronteras.
+        \end{itemize}
+      \end{block}
+    \end{column}
+
+    \begin{column}{0.48\textwidth}
+      \begin{exampleblock}{Mejora 2: Ajustar por inflación (INPC) en C1}
+        \footnotesize
+        \begin{itemize}
+          \item \textbf{Limitación observada:} Al evaluar C1 sobre registros reales de 2020 a 2025, se agrupan montos nominales \textbf{sin ajuste por inflación} (Sección 9.3), haciendo que obras recientes parezcan más caras.
+          \item \textbf{Qué cambiaríamos:} Agregar una tabla con el índice de inflación anual (INPC de INEGI) en Plata para deflactar los montos a un año base antes de calcular $z > 3$.
+          \item \textbf{Cómo comprobarlo:} Comparar las alertas C1 antes y después y verificar que bajen los falsos positivos en 2024--2025.
+        \end{itemize}
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ============================================================
+% DIAPOSITIVA 13: CIERRE
+% ============================================================
+\begin{frame}[plain]
+  \begin{tikzpicture}[remember picture, overlay]
+    \fill[AzulClaro] (current page.north west) rectangle ([yshift=-0.45cm]current page.north east);
+    \fill[VerdeMenta] (current page.south west) rectangle ([yshift=0.45cm]current page.south east);
+  \end{tikzpicture}
+
+  \vspace{2.2cm}
+  \centering
+  {\Huge\color{AzulClaro}\textbf{¡Gracias por su atención!}}\\[0.5cm]
+  {\large\color{TextoOscuro} ¿Alguna pregunta?}\\[0.9cm]
+  \small\color{GrisSuave}
+  Brenda Roa Venegas \quad $\cdot$ \quad Omar Flores Olivares \quad $\cdot$ \quad 3BV1 -- ESCOM IPN
+\end{frame}
+
+\end{document}
